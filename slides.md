@@ -1,17 +1,17 @@
 # GitRoot:1 — VulnHub Walkthrough
 
-靶機 `192.168.122.243` · 攻擊端 `192.168.122.1`兩個 flag：`user.txt`（pablo）與 `root.txt`（root）攻擊路徑：Web `/.git` → memcached → SSH → beth → jen → root
+靶機 `192.168.56.103` · 攻擊端 `192.168.56.1`（VirtualBox Host-Only）兩個 flag：`user.txt`（pablo）與 `root.txt`（root）攻擊路徑：Web `/.git` → memcached → SSH → beth → jen → root
 
 ## 環境設定
 
 - `GitRoot.ova` 已驗 MD5（`0d7910629ab3b59fbd5c267d7152fd0a`）
-- VirtualBox 被 UEFI Secure Boot 擋下（未簽章的 vboxdrv）
-- 改用 QEMU/KVM + libvirt NAT（DHCP）；用 systemd `.link` 把網卡改名回 `enp0s3` 才取得 IP
+- 實跑：VirtualBox 7.2.6 + Host-Only 隔離網路（攻擊端 Windows 本機）
+- 隊友原環境備註：Linux 主機因 Secure Boot 擋 `vboxdrv`，改用 QEMU/KVM，並用 systemd `.link` 修網卡名
 
 ## 偵察
 
-- `netdiscover` → 靶機 `192.168.122.243`
-- `nmap -A -p-`：
+- `nmap -sn 192.168.56.0/24` → 靶機 `192.168.56.103`
+- `nmap -A -p 22,80,11211`：
   - 22 OpenSSH 7.9p1
   - 80 Apache 2.4.38 — 標題 "Hey Jen"
   - 11211 memcached
@@ -19,7 +19,7 @@
 ## Web 與 vhost 列舉
 
 - 首頁洩漏 `wp.gitroot.vuln` → 推出基底網域 `gitroot.vuln`
-- `gobuster vhost` + `big.txt` → **`repo.gitroot.vuln`**
+- `ffuf`（Host 標頭模糊測試）+ `big.txt` → **`repo.gitroot.vuln`**、`wp.gitroot.vuln`
 - `repo.gitroot.vuln`：以 `get.php`／`set.php` 操作 memcached 的「程式碼倉儲」站，且暴露 `/.git`
 
 ## 還原 /.git → 歷史中的憑證
