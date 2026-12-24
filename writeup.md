@@ -133,6 +133,8 @@ Service Info: OS: Linux
 
 ## 3. Web 與虛擬主機列舉 (Web & Vhost Enumeration)
 
+![網路、服務與 vhost 關係](images/vhost_map.png)
+
 ### 3.1 首頁偵察
 指令：
 ```bash
@@ -363,6 +365,8 @@ git add . ; git commit        ← commit 觸發 post-commit hook
 post-commit 以 jen 身分執行 → 我們的程式碼跑起來了
 ```
 
+![beth → jen：7z post-commit hook 機制](images/beth_to_jen_7z.png)
+
 > ### 疑問：為什麼「解壓一個壓縮檔」會變成執行程式碼？解壓本身不會執行；**真正執行的是後面那行 `git commit`**。<br> git 有「hooks」機制：在特定事件（如 commit 完成＝`post-commit`）會自動執行 `.git/hooks/` 下對應名稱的腳本。平常這是開發者自己的自動化（跑測試、通知…）。<br>這裡的漏洞是：解壓的來源不受信任、又正好解到帶 `.git/` 的位置，於是攻擊者能「塞一個自己的 hook 進去」，讓隨後由 jen 執行的 `git commit` 幫忙跑它。
 
 ### 8.3 以 beth 身分建檔並投放
@@ -473,6 +477,10 @@ uid=1003(jen) gid=1003(jen) euid=0(root)
 ---
 
 ## 11. 完整攻擊鏈流程圖 (Attack Chain)
+
+![GitRoot:1 攻擊鏈](images/attack_chain.png)
+
+<sub>流程圖；GitHub 亦會渲染下方 Mermaid 原始碼。</sub>
 
 ```mermaid
 flowchart TD

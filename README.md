@@ -5,6 +5,7 @@
 - [`writeup.md`](writeup.md) — 完整的指令／輸出紀錄，逐步可重現，含教學說明與修補建議
 - [`slides.md`](slides.md) — 簡報草稿（一個 H2 一張投影片）
 - [`scripts/`](scripts/) — 攻擊鏈用到的腳本
+- [`images/`](images/) — 攻擊鏈、7z hook、vhost 關係等示意圖（流程圖，非實機截圖）
 
 ## 攻擊路徑
 
